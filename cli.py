@@ -1,7 +1,7 @@
 import requests
 from pokemon import Pokemon
 from game import Battle
-from pokemon_api import get_pokemon_status
+from pokemon_api import get_pokemon_status, get_pokemon_types
 from names import PokemonNames
 
 pokedex = PokemonNames("names.csv")
@@ -19,6 +19,8 @@ while True:
 
     player_status = get_pokemon_status(player_api_name)
     enemy_status = get_pokemon_status(enemy_api_name)
+    player_types = get_pokemon_types(player_api_name)
+    enemy_types = get_pokemon_types(enemy_api_name)
 
     if not player_status or not enemy_status:
         print("エラー：ポケモンのステータスを取得できませんでした")
@@ -27,8 +29,8 @@ while True:
     player_hp, player_attack = player_status
     enemy_hp, enemy_attack = enemy_status
 
-    player = Pokemon(player_pokemon.capitalize(), player_hp, player_attack)
-    enemy = Pokemon(enemy_pokemon.capitalize(), enemy_hp, enemy_attack)
+    player = Pokemon(player_pokemon.capitalize(), player_hp, player_attack, *player_types)
+    enemy = Pokemon(enemy_pokemon.capitalize(), enemy_hp, enemy_attack, *enemy_types)
     battle = Battle(player, enemy)
     battle.run()
 
