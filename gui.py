@@ -463,8 +463,11 @@ class PokemonCalculator:
 		result = self.battle.turn()
 		self._update_battle_display()
 		if self.battle.game_over():
-			winner = "自分" if self.battle.enemy.hp == 0 else "対戦相手"
-			self.battle_message.set(f"第{self.battle_turn_count}ターン: {result}\n{winner}の勝利")
+			if self.battle.draw:
+				self.battle_message.set(f"第{self.battle_turn_count}ターン: {result}\n引き分け")
+			else:
+				winner = "自分" if self.battle.enemy.hp == 0 else "対戦相手"
+				self.battle_message.set(f"第{self.battle_turn_count}ターン: {result}\n{winner}の勝利")
 			self.next_turn_button.configure(state="disabled")
 		else:
 			self.battle_message.set(f"第{self.battle_turn_count}ターン: {result}")
