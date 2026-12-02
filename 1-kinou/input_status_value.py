@@ -1,6 +1,6 @@
 from calculate_status import calculate_status
 
-def input_status(hp, atk):
+def input_status_value(hp, atk):
     while True:
         try:
             level = int(input("ポケモンのレベルを入力（1-100）："))
