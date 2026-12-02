@@ -1,7 +1,7 @@
 import requests
 from pokemon import Pokemon
 from game import Battle
-from pokemon_api import get_pokemon_status
+from pokemon_api import get_pokemon_status, get_pokemon_types
 from names import PokemonNames
 from kinou_1.input_status_value import input_status_value
 
@@ -28,12 +28,8 @@ def resolve_pokemon(japanese_name, selection_prompt):
 
 while True:
     player_pokemon = input("ポケモンの名前を入力：").strip().lower()
-    enemy_pokemon = input("対戦相手のポケモンの名前を入力：").strip().lower()
-
     player_api_name = resolve_pokemon(player_pokemon, "プレイヤーのフォーム番号を入力：")
-    enemy_api_name = resolve_pokemon(enemy_pokemon, "対戦相手のフォーム番号を入力：")
-
-    if not player_api_name or not enemy_api_name:
+    if not player_api_name:
         print("エラー：ポケモンが見つかりませんでした")
         continue
     player_status = get_pokemon_status(player_api_name)
@@ -45,7 +41,7 @@ while True:
     print(f"自分のポケモン：{player.name}　HP：{player.hp} 攻撃力：{player.atk}")
 
     enemy_pokemon = input("対戦相手のポケモンの名前を入力：").strip().lower()
-    enemy_api_name = pokedex.find(enemy_pokemon)
+    enemy_api_name = resolve_pokemon(enemy_pokemon, "対戦相手のフォーム番号を入力：")
     if not enemy_api_name:
         print("エラー：ポケモンが見つかりませんでした")
         continue
@@ -57,6 +53,19 @@ while True:
     enemy = Pokemon(enemy_pokemon.capitalize(), enemy_hp, enemy_attack)
     print(f"対戦相手のポケモン：{enemy.name}　HP：{enemy.hp} 攻撃力：{enemy.atk}")
 
+    enemy_status = get_pokemon_status(enemy_api_name)
+    player_types = get_pokemon_types(player_api_name)
+    enemy_types = get_pokemon_types(enemy_api_name)
+
+    if not player_status or not enemy_status:
+        print("エラー：ポケモンのステータスを取得できませんでした")
+        continue
+
+    player_hp, player_attack = player_status
+    enemy_hp, enemy_attack = enemy_status
+
+    player = Pokemon(player_pokemon.capitalize(), player_hp, player_attack, *player_types)
+    enemy = Pokemon(enemy_pokemon.capitalize(), enemy_hp, enemy_attack, *enemy_types)
     battle = Battle(player, enemy)
     battle.run()
 
