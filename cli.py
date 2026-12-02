@@ -6,12 +6,31 @@ from names import PokemonNames
 
 pokedex = PokemonNames("names.csv")
 
+def resolve_pokemon(japanese_name, selection_prompt):
+    candidates = pokedex.find_all(japanese_name)
+    if not candidates:
+        return None
+    if len(candidates) == 1:
+        return candidates[0]["api_name"]
+
+    print(f"{japanese_name}のフォームを選択してください：")
+    for index, candidate in enumerate(candidates, start=1):
+        form = candidate["form"] or "通常のすがた"
+        print(f"{index}. {form}")
+
+    while True:
+        choice = input(selection_prompt).strip()
+        if choice.isdigit() and 1 <= int(choice) <= len(candidates):
+            return candidates[int(choice) - 1]["api_name"]
+        print(f"1から{len(candidates)}までの番号を入力してください")
+
+
 while True:
     player_pokemon = input("ポケモンの名前を入力：").strip().lower()
     enemy_pokemon = input("対戦相手のポケモンの名前を入力：").strip().lower()
 
-    player_api_name = pokedex.find(player_pokemon)
-    enemy_api_name = pokedex.find(enemy_pokemon)
+    player_api_name = resolve_pokemon(player_pokemon, "プレイヤーのフォーム番号を入力：")
+    enemy_api_name = resolve_pokemon(enemy_pokemon, "対戦相手のフォーム番号を入力：")
 
     if not player_api_name or not enemy_api_name:
         print("エラー：ポケモンが見つかりませんでした")
