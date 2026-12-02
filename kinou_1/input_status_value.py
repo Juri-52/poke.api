@@ -1,4 +1,4 @@
-from calculate_status import calculate_status
+from kinou_1.calculate_status import calculate_hp, calculate_status
 
 def input_status_value(hp, atk):
     while True:
@@ -27,7 +27,7 @@ def input_status_value(hp, atk):
             if nature not in [-1, 0, 1]:
                 print("エラー：性格補正は-1、0、1のいずれかで入力してください")
                 continue
-            calculated_hp = calculate_status(hp, level, hp_iv, hp_ev)
+            calculated_hp = calculate_hp(hp, level, hp_iv, hp_ev)
             calculated_atk = calculate_status(atk, level, atk_iv, atk_ev, nature)
             return calculated_hp, calculated_atk
         except ValueError:
